@@ -1,0 +1,211 @@
+version: "1.0"
+meta:
+  slug: "arch"
+  title: "`docmind` v1.0.0 — Pure-Rust Dual-Engine Fine-Tuning Bridge & Calibrated `Jev` Gateway"
+  subtitle: "4-Crate Physical-Boundary Workspace (`docmind-core` · `docmind-candle` · `docmind-burn` · `docmind`): L4 Parity (`< 4.8e-6`) · Ch01–Ch10 Math Gates · Multi-LoRA · Zero-Leak `Jev`"
+  domain: "Full-Stack Model Fine-Tuning & Pure-Rust Dual-Engine Inference Bridge"
+  stack: "Rust 2024 · Candle 0.11 · Burn 0.22.1 Flex · SafeTensors 0.8 · Tokio 1.49 · NF4 · InfoNCE · CTC · DPO/GRPO · Jev"
+  forbidden:
+    - "TODO"
+    - "TBD"
+    - "M2 Max"
+    - "M3 Max"
+theme:
+  preset: "editorial-light"
+canvas:
+  width: 1520
+  padding: 36
+diagram:
+  kind: "arch"
+  layers:
+    - id: "l1_core"
+      name: "Fine-Tuning Math & Formats\n(`docmind-core` · 0 ML/Tokio)"
+      tone: "blue"
+      height_weight: 1.05
+      nodes:
+        - id: "l4_st"
+          title: "L4 Fixture & `SafeTensors`"
+          subtitle: "SHA-256 Lock · 74.0 KB · 7 F32 Tensors"
+          shape: "database"
+          icon: "rust"
+          col: 0.0
+          span: 3.5
+          featured: true
+        - id: "vram_nf4"
+          title: "VRAM · `NF4` · `DoRA` Guard"
+          subtitle: "4.127 bpp · DoRA 5.96e-8 · 4-bit Trap"
+          shape: "kernel"
+          icon: "rust"
+          col: 4.25
+          span: 3.5
+          featured: true
+        - id: "ret_ctc_vlm"
+          title: "`RRF` · `CTC` · `VLM` & Mask"
+          subtitle: "Revoked Filter · -100 Audit · 96 ViT"
+          shape: "cache"
+          icon: "vector"
+          col: 8.5
+          span: 3.5
+          featured: true
+    - id: "l2_engines"
+      name: "Isolated Dual Inference Engines\n(`docmind-candle` · `docmind-burn`)"
+      tone: "amber"
+      height_weight: 1.08
+      nodes:
+        - id: "candle_eng"
+          title: "`Candle 0.11` Multi-LoRA"
+          subtitle: "RMSNorm · Merged 20.6 μs · 4.77e-6"
+          shape: "kernel"
+          icon: "llm"
+          col: 0.0
+          span: 3.5
+          featured: true
+        - id: "lora_merge"
+          title: "Dynamic & Merged `LoRA`"
+          subtitle: "ΔW = (α/r)BA · Merge Diff 9.54e-7"
+          shape: "card"
+          icon: "llm"
+          col: 4.25
+          span: 3.5
+          featured: true
+        - id: "burn_flex"
+          title: "`Burn 0.22.1` Flex SIMD"
+          subtitle: "Transpose [in,out] · 14.2 μs · 3.81e-6"
+          shape: "kernel"
+          icon: "gpu"
+          col: 8.5
+          span: 3.5
+          featured: true
+    - id: "l3_heads"
+      name: "Dual Production Outputs & Alignment\n(Domain Embedding · `RL` · `Jev`)"
+      tone: "purple"
+      height_weight: 1.05
+      nodes:
+        - id: "l2_emb"
+          title: "L_{2} Domain Embedding"
+          subtitle: "h_{2} / ||h_{2}||_{2} · 1.19e-7 Parity"
+          shape: "queue"
+          icon: "vector"
+          col: 0.0
+          span: 3.5
+          featured: true
+        - id: "rl_cal"
+          title: "`DPO`/`GRPO` & Temp T^{*}"
+          subtitle: "k3 KL >= 0 · ECE -47.3% · AUC Invariant"
+          shape: "kernel"
+          icon: "rust"
+          col: 4.25
+          span: 3.5
+          featured: true
+        - id: "jev_head"
+          title: "5-Grade Calibrated `Jev`"
+          subtitle: "E[S] = Σ k·p_{k}(T^{*}) · 2.38e-7 Err"
+          shape: "gateway"
+          icon: "auth"
+          col: 8.5
+          span: 3.5
+          featured: true
+    - id: "l4_serving"
+      name: "Async Guarded Gateway & CLI\n(`docmind` · `Tokio 1.49`)"
+      tone: "teal"
+      height_weight: 1.05
+      nodes:
+        - id: "tokio_bp"
+          title: "`Tokio` Bounded `mpsc`"
+          subtitle: "Semaphore(4) · Burst Drop Guard"
+          shape: "gateway"
+          icon: "api"
+          col: 0.0
+          span: 3.5
+          featured: true
+        - id: "jev_router"
+          title: "3-Way `Jev` Audit Router"
+          subtitle: "Accept >= 2.5 · Reroute · 0% Leaks"
+          shape: "card"
+          icon: "observability"
+          col: 4.25
+          span: 3.5
+          featured: true
+        - id: "cli_ci"
+          title: "`docmind` 7-Cmd CLI & CI"
+          subtitle: "3.01 MiB Binary · 11/11 Offline Tests"
+          shape: "card"
+          icon: "terminal"
+          col: 8.5
+          span: 3.5
+          featured: true
+  edges:
+    - from: "l4_st"
+      to: "candle_eng"
+      label: "7 F32 Tensors"
+      kind: "main"
+      step: 1
+    - from: "candle_eng"
+      to: "lora_merge"
+      label: "RMSNorm + LoRA"
+      kind: "main"
+      step: 2
+    - from: "lora_merge"
+      to: "l2_emb"
+      label: "Residual h_{2}"
+      kind: "main"
+      step: 3
+    - from: "l2_emb"
+      to: "rl_cal"
+      label: "Logits & Emb"
+      kind: "main"
+      step: 4
+    - from: "rl_cal"
+      to: "jev_head"
+      label: "Scale z / T^{*}"
+      kind: "main"
+      step: 5
+    - from: "jev_head"
+      to: "jev_router"
+      label: "E[S] in [0, 4]"
+      kind: "main"
+      step: 6
+    - from: "jev_router"
+      to: "cli_ci"
+      label: "0% Leak Audit"
+      kind: "main"
+      step: 7
+    - from: "vram_nf4"
+      to: "lora_merge"
+      label: "Merge & NF4 Gates"
+      kind: "normal"
+    - from: "ret_ctc_vlm"
+      to: "burn_flex"
+      label: "Ch02–06 Audits"
+      kind: "normal"
+    - from: "burn_flex"
+      to: "cli_ci"
+      label: "3.81e-6 Parity"
+      kind: "dashed"
+      corridor: "right"
+      from_side: "right"
+      to_side: "right"
+    - from: "tokio_bp"
+      to: "jev_router"
+      label: "Async Dispatch"
+      kind: "normal"
+    - from: "l2_emb"
+      to: "tokio_bp"
+      label: "Audit Submit"
+      kind: "dashed"
+    - from: "l4_st"
+      to: "tokio_bp"
+      label: "Tamper / Burst Reject"
+      kind: "error"
+      corridor: "left"
+      from_side: "left"
+      to_side: "left"
+  legend:
+    - kind: "main"
+      label: "Primary: SafeTensors -> Candle Multi-LoRA -> L2 Emb -> Temp T* -> Jev -> CLI"
+    - kind: "normal"
+      label: "Ch01–Ch06 Math Audits & Async Dispatch"
+    - kind: "dashed"
+      label: "Burn 0.22.1 Flex Parity & Audit Submit"
+    - kind: "error"
+      label: "Fail-Closed: Fixture Tamper, Trap Block & Backpressure"
