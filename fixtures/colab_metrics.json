@@ -1,0 +1,139 @@
+{
+  "chapter": "10-rust-production-bridge",
+  "milestone": "docmind-v1.0-rust-bridge",
+  "colab_l4_pytorch_export": {
+    "safetensors_inspection": {
+      "file_total_bytes": 74080,
+      "header_length_bytes": 600,
+      "num_tensors": 7,
+      "tensors": [
+        {
+          "name": "base_proj.weight",
+          "dtype": "F32",
+          "shape": [
+            128,
+            64
+          ],
+          "data_offsets": [
+            0,
+            32768
+          ]
+        },
+        {
+          "name": "down_proj.weight",
+          "dtype": "F32",
+          "shape": [
+            64,
+            128
+          ],
+          "data_offsets": [
+            32768,
+            65536
+          ]
+        },
+        {
+          "name": "jev_head.weight",
+          "dtype": "F32",
+          "shape": [
+            5,
+            64
+          ],
+          "data_offsets": [
+            65536,
+            66816
+          ]
+        },
+        {
+          "name": "lora_a.weight",
+          "dtype": "F32",
+          "shape": [
+            8,
+            64
+          ],
+          "data_offsets": [
+            66816,
+            68864
+          ]
+        },
+        {
+          "name": "lora_b.weight",
+          "dtype": "F32",
+          "shape": [
+            128,
+            8
+          ],
+          "data_offsets": [
+            68864,
+            72960
+          ]
+        },
+        {
+          "name": "rms1.weight",
+          "dtype": "F32",
+          "shape": [
+            64
+          ],
+          "data_offsets": [
+            72960,
+            73216
+          ]
+        },
+        {
+          "name": "rms2.weight",
+          "dtype": "F32",
+          "shape": [
+            64
+          ],
+          "data_offsets": [
+            73216,
+            73472
+          ]
+        }
+      ]
+    },
+    "calibrated_temperature_t_star": 4.0,
+    "pytorch_unmerged_vs_merged_max_abs_err": 1.91e-06,
+    "test_8_grade_accuracy_pct": 100.0,
+    "sample_jev_scores": [
+      3.7065,
+      0.2714,
+      1.1428,
+      2.003
+    ]
+  },
+  "local_rust_native_verification": {
+    "crates": {
+      "candle_core": "0.11.0",
+      "candle_nn": "0.11.0",
+      "burn": "0.22.1 (features = [\"std\", \"flex\"])",
+      "safetensors": "0.8.0"
+    },
+    "safetensors": {
+      "total_bytes": 74072,
+      "header_json_bytes": 592,
+      "tensor_count": 7
+    },
+    "calibrated_temperature_t_star": 4.0,
+    "candle_unmerged_parity": {
+      "embedding_max_abs_err": 1.1920929e-07,
+      "raw_logits_max_abs_err": 4.7683716e-06,
+      "calibrated_probs_max_abs_err": 1.1920929e-07,
+      "jev_score_max_abs_err": 4.7683716e-07
+    },
+    "candle_merged_vs_unmerged_logits_err": 9.536743e-07,
+    "burn_flex_parity": {
+      "embedding_max_abs_err": 1.1920929e-07,
+      "raw_logits_max_abs_err": 3.8146973e-06,
+      "calibrated_probs_max_abs_err": 1.1920929e-07,
+      "jev_score_max_abs_err": 2.3841858e-07
+    },
+    "candle_batch8_latency_us": 21.42,
+    "burn_flex_batch8_latency_us": 20.17,
+    "sample_rust_jev_scores": [
+      3.7065,
+      0.2714,
+      1.1428,
+      2.003
+    ]
+  }
+}

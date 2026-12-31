@@ -1,0 +1,17 @@
+[package]
+name = "docmind-burn"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+description = "Isolated Burn 0.22.1 Flex pure-Rust SIMD inference bridge for DocMind with explicit PyTorch-to-Burn [out, in] -> [in, out] transpose contracts."
+
+[lints]
+workspace = true
+
+[dependencies]
+burn.workspace = true
+docmind-core.workspace = true
+safetensors.workspace = true
